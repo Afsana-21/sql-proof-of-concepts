@@ -14,7 +14,8 @@ UPDATE — perform at least 10 different updates
 DELETE — perform at least 10 different deletes
 Tables: Patients, Doctors, Departments, Appointments, Medicines, Rooms, Bills
 
-
+create database valini;
+use valini;
 create table Patients(
     pat_id int,
     pat_name varchar(40),
@@ -23,6 +24,7 @@ create table Patients(
 
 -- ALTER TABLE ADD COLUMN
 alter table Patients add column pat_height int;
+alter table Patients add column pat_num int;
 
 -- ALTER TABLE MODIFY COLUMN
 alter table Patients modify column pat_weight float;
@@ -41,18 +43,20 @@ INSERT INTO Patients VALUES
 (108, 'Kavya Nair', 9876543217, 57.8, 160),
 (109, 'Vikram Singh', 9876543218, 85.6, 183),
 (110, 'Meera Joshi', 9876543219, 63.7, 168);
+select * from patients;
 
+set sql_safe_updates=0; 
 update Patients set pat_name="Rohit" where pat_name="Rahul sharma";
 update patients set pat_num=9876543200 where pat_num=9876543210;
 update patients set pat_weight="58.9", pat_height="166" where pat_id=109;
 update patients set pat_name="arjun",pat_height="177" where pat_id= 103;
 
-
+set autocommit=0;
 delete from Patients where pat_id="101";
 delete from patients where pat_num=9876543214;
 delete from patients where pat_name="meera joshi";
 delete from patients where pat_weight="85.6"; 
-
+rollback;
 
 create table Doctors(
     doc_id int,
@@ -101,27 +105,27 @@ create table Departments(
     contact bigint);
 
 insert into departments(dep_id,dep_name) values
-(101	'Cardiology'),
-(102	'Neurology'),
-(103	'Orthopedics'),
-(104	'Pediatrics'),
-(105	'General Medicine'),
-(106	'Dermatology'),
-(107	'Gynecology'),
-(108	'Oncology'),
-(109	'Ophthalmology'),
-(110	'ENT'),
-(111	'Emergency'),
-(112	'Radiology'),
-(113	'Psychiatry'),
-(114	'Urology'),
-(115	'Dentistry');
+(101	,"Cardiology"),
+(102	,'Neurology'),
+(103	,'Orthopedics'),
+(104	,'Pediatrics'),
+(105	,'General Medicine'),
+(106	,'Dermatology'),
+(107	,'Gynecology'),
+(108	,'Oncology'),
+(109	,'Ophthalmology'),
+(110	,'ENT'),
+(111	,'Emergency'),
+(112	,'Radiology'),
+(113	,'Psychiatry'),
+(114	,'Urology'),
+(115	,'Dentistry');
 
 update departments set contact="9994446666" where contact is null;
 update departments set s_no="1" where s_no is null;
 
-delete departments where dep_id is null;
-delete departments where dep_name="Dentistry";
+delete from departments where dep_id is null;
+delete from departments where dep_name="Dentistry";
 
 create table Appointments(
     app_id int,
